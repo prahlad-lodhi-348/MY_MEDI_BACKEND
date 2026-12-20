@@ -1,3 +1,4 @@
+
 """
 
 Django settings for my_medi_backend project.
@@ -30,11 +31,11 @@ DEBUG = config('DEBUG', cast=bool, default=True)
 
 CORS_ALLOW_ALL_ORIGINS = True
 # 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.1.5','*']
+ALLOWED_HOSTS = ['127.0.0.1', '192.168.1.3','*']
 
 
 
-# Application definition
+# Application definitionx
 
 INSTALLED_APPS = [
     'corsheaders',
@@ -49,6 +50,10 @@ INSTALLED_APPS = [
     'api',
 
 ]
+
+# Stop W042 warnings by defining the default PK field type
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -84,16 +89,26 @@ WSGI_APPLICATION = 'my_medi_backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default=''),
-        'USER': config('DB_USER', default=''),
-        'PASSWORD': config('DB_PASSWORD', default=''),
-        'HOST': config('DB_HOST', default=''),
-        'PORT': config('DB_PORT', cast=int, default=5432),
+USE_SQLITE_FALLBACK = config('USE_SQLITE_FALLBACK', cast=bool, default=False)
+
+if USE_SQLITE_FALLBACK:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': config('DB_NAME', default=''),
+            'USER': config('DB_USER', default=''),
+            'PASSWORD': config('DB_PASSWORD', default=''),
+            'HOST': config('DB_HOST', default=''),
+            'PORT': config('DB_PORT', cast=int, default=5432),
+        }
+    }
 
 
 
@@ -139,9 +154,11 @@ APPEND_SLASH = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
 
 # Custom User Model
 AUTH_USER_MODEL = 'api.User'
@@ -187,4 +204,3 @@ DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 
 # gemini integration (if needed in the future)
 GEMINI_API_KEY = config("GEMINI_API_KEY", default="")
-

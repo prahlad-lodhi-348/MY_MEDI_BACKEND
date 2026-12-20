@@ -277,7 +277,7 @@ class AnalyzeMedicineView(APIView):
 
             if uploaded_gemini_file:
                 try:
-                    genai.delete_file(uploaded_gemini_file.name)
+                    client.files.delete(name=uploaded_gemini_file.name)
                 except Exception:
                     pass
 
@@ -364,7 +364,7 @@ class MedicineListCreateView(APIView):
                             print(f"Temp file cleanup failed: {cleanup_err}")
                     if uploaded_gemini_file:
                         try:
-                            genai.delete_file(uploaded_gemini_file.name)
+                            client.files.delete(name=uploaded_gemini_file.name)
                         except Exception:
                             pass
 
@@ -815,4 +815,3 @@ class RegimenDoseViewSet(viewsets.ModelViewSet):
         dose.taken_at = None
         dose.save(update_fields=['status', 'taken_at', 'missed_at'])
         return Response(RegimenDoseSerializer(dose).data)
-

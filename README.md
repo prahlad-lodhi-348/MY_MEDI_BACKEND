@@ -78,11 +78,23 @@ GEMINI_API_KEY=your_gemini_api_key
 
 ## Database Setup
 
-Run migrations:
+PostgreSQL is the default database. Set `DB_NAME`, `DB_USER`, `DB_PASSWORD`,
+`DB_HOST`, and `DB_PORT` in `.env`. On macOS with Homebrew PostgreSQL:
+
+```bash
+brew services start postgresql@16
+createuser --login --pwprompt your_db_user
+createdb --owner=your_db_user your_db_name
+```
+
+Use the same database name and user in `.env`, then run migrations:
 
 ```bash
 python manage.py migrate
 ```
+
+For a disposable local setup without PostgreSQL, set `USE_SQLITE_FALLBACK=True`
+in `.env`.
 
 Create a superuser:
 

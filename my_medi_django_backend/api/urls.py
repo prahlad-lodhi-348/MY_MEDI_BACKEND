@@ -5,7 +5,6 @@ from . import views
 
 app_name = 'api'
 
-# Existing APIView routes (do not change)
 urlpatterns = [
     path('register/', views.RegisterView.as_view(), name='register'),
     path('verify/<str:token>/', views.VerifyEmailView.as_view(), name='verify'),
@@ -21,7 +20,7 @@ urlpatterns = [
     
 ]
 
-# New router routes under /api/
+
 router = DefaultRouter()
 router.register(r'regimens', views.RegimenViewSet, basename='regimens')
 router.register(r'stock-alerts', views.StockAlertViewSet, basename='stock-alerts')
